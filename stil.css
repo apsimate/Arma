@@ -43,7 +43,7 @@ nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);box-shadow:ins
 #giris li a{display:grid;padding:14px 0;text-decoration:none}
 #giris li b{font:500 28px/1.2 "EB Garamond",Georgia,serif}#giris li a:hover b{color:var(--red)}#giris li span{color:var(--soft)}
 #giris .yan{display:flex;flex-wrap:wrap;gap:4px 24px;font-size:17px;margin:14px 0 0}.yan a{line-height:44px;text-underline-offset:4px}
-#sayac{font-size:17px}#sayac b{font:500 40px/1 "EB Garamond",Georgia,serif;color:var(--red)}
+#sayac{font-size:17px}
 .cubuk{height:4px;background:var(--line);margin-top:8px}.cubuk i{display:block;height:100%;width:0;background:var(--red);transition:width .4s}
 #merak{margin-top:30px}#merak h2{font-size:26px;margin-bottom:6px}
 #sorular button{display:flex;justify-content:space-between;gap:12px;width:100%;min-height:46px;align-items:center;border-top:1px solid var(--line)}
