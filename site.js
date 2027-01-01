@@ -179,7 +179,7 @@ async function salonGoster() {
   if (location.protocol === "file:") return mDurum("Müze yalnız internet adresinden açılır: apsimate.github.io/Arma/#muze");
   try {
     salSoz ??= betikYukle("muze/muze.js").then(() => ArmaMuze.kur($("salon"), {
-      film: ["muze-tanitim.mp4"], bilgi: sBilgi, salon: b => { $("s-ad").textContent = SALON[b]; },
+      bilgi: sBilgi, salon: b => { $("s-ad").textContent = SALON[b]; },
       tur: a => { $("s-tur").textContent = a ? "Geziyi bitir" : "Rehberli gezi"; $("s-tur").setAttribute("aria-pressed", a); }
     }, { orta: "1_ceddin_deden", ilerle: o => mDurum("Müze hazırlanıyor", o) }));
     sal = await salSoz; if (!sal.basladi) { mDurum(""); mHazir(true); } sal.calis(document.body.dataset.v === "salon");
