@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Arma-i Osmanî</title>
+<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, üç boyutlu sergi salonu, VR gözlükle izlenen tarih yolculuğu, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body data-v="giris">
+<header id="ust">
+  <a href="#giris">Arma-i Osmanî</a>
+  <nav><a href="#arma-sayfa">Arma</a><a href="#seruven">Serüven</a><a href="#yolculuk">Yolculuk</a><a href="#salon">Sergi salonu</a><a href="#film">Film</a><a href="#cocuk">Çocuklar</a></nav>
+</header>
+<main>
+  <section id="sahne">
+    <div id="alan">
+      <svg id="arma" viewBox="0 10 1392 1590" role="group" aria-label="Renklendirilmiş Osmanlı arması, 1897 tarihli çizimden"></svg>
+      <p id="etiket" aria-hidden="true"></p>
+    </div>
+    <div id="giris">
+      <h1>Arma-i Osmanî</h1>
+      <p>Bir armada 36 parça. Devlet bu armayı 1905’te parça parça yazıya döktü. Siz kaçını tanıyorsunuz?</p>
+      <ul>
+        <li><a href="#arma-sayfa"><b>Web sitesi</b><span>Parçalara dokunun, ayırın, keşfedin</span></a></li>
+        <li><a href="#film"><b>Film</b><span>Armanın serüveni, 75 saniye</span></a></li>
+        <li><a href="#yolculuk"><b>VR yolculuğu</b><span>Söğüt’ten Plevne’ye, sancak elinizde</span></a></li>
+        <li><a href="#cizgi-film"><b>Animasyon</b><span>Elif ile Can sandıktaki kartı buluyor</span></a></li>
+      </ul>
+      <p class="yan"><a href="#salon">Sergi salonunu gezin</a><a href="#cocuk">Çocuk menüsü</a></p>
+    </div>
+    <div id="arac">
+      <p id="sayac"><b>0</b> / 36 parça keşfedildi</p>
+      <div class="cubuk"><i id="dolu"></i></div>
+      <div class="dugmeler"><button id="ayir" class="dg" aria-pressed="false">Parçalara ayır</button><button id="oyna" class="dg">Parçayı bul</button><a class="dg" href="#parcalar-3b">3B parçalar</a></div>
+      <div id="merak"><h2>Merak ettiniz mi?</h2><div id="sorular"></div></div>
+      <div id="oyun" hidden></div>
+    </div>
+  </section>
+  <aside id="cekmece" aria-live="polite" aria-label="Parça bilgisi" inert></aside>
+
+  <section id="karsi" class="bolum" hidden><h2>Belge ne yazıyor, sonra ne denmiş?</h2>
+    <p class="soft">Bir parçayı seçin, 1905 tarifnamesi ile sonraki yayınların yorumunu karşılaştırın.</p>
+    <div id="k-sec" class="sekme"></div><div id="k-kutu"></div></section>
+  <section id="liste" class="bolum" hidden><h2>Bütün parçalar</h2><div id="gruplar"></div></section>
+  <section id="belge" class="bolum" hidden><h2>Tarifname</h2>
+    <p>Armanın parçalarını devlet kendisi anlatmıştır. “Arma-i Osmânî muhteviyâtının ta‘rîfnâmesidir” başlıklı belge 24 Teşrinisani 1321, yani 7 Aralık 1905 tarihlidir (BOA, Y.A.RES, 135/22). Okunuşu Osmanlı Türkçesi bilen bir öğretmen tarafından kontrol edilmiştir.</p>
+    <details><summary>Tam metin ve açık Türkçesi</summary><div id="metin"></div></details>
+    <details><summary>Belgenin görüntüsü</summary><img src="belge/tarifname.jpg" loading="lazy" alt="1905 tarihli arma tarifnamesinin aslı, altında mühürler" width="986" height="1500" style="height:auto"></details>
+    <details><summary>Kaynaklar</summary><ul>
+      <li>Çizim: 1897 tarihli belgedeki arma resmi. BOA, İ.RSM, 7/61. Resim parçalara ayrılıp renklendirildi. Sancakların rengi tarifnameden, diğer renkler 1908 kartpostalından uyarlandı. Silahların, kitapların ve çiçeklerin renkleri temsilîdir.</li>
+      <li>Tarifname: BOA, Y.A.RES, 135/22; BOA, Y.MTV, 285/155.</li>
+      <li>Altıer, S. (2018). Bir motifin peşinden: Osmanlı sanatında “bereket boynuzu”. History Studies, 10(7), 21-57.</li>
+      <li>Eldem, E. (2009). Geç Osmanlı döneminden günümüze intikal eden bir kitsch numunesi: Arma-i Osmanî. Toplumsal Tarih, (192), 2-11. Açık Türkçe metinde bu yayındaki sadeleştirmeden yararlanılmıştır.</li>
+      <li>Kırıkçı, E. (2011). Osmanlı saltanatının sembolleri. Milli Saraylar, (7).</li>
+      <li>Mutlu, M. (2025). Osmanlı armasının gelişimi ve Safranbolu mimarisindeki temsili. II. Uluslararası Kıbrıs Bilimsel Araştırmalar ve İnovasyon Kongresi.</li>
+      <li>Kırıkçı ve Mutlu, parçaların anlamlarında Kemal Özdemir’in Osmanlı Arması (1997) kitabından yararlanmıştır.</li>
+    </ul></details>
+  </section>
+
+  <section id="seruven" class="sayfa" hidden>
+    <h1>Armanın serüveni</h1>
+    <p class="giris-p">Arma tek bir günde ortaya çıkmadı. Belgeleri tarih sırasıyla açın.</p>
+    <div id="yillar" class="sekme"></div>
+    <article id="durak"></article>
+    <div id="tahmin"><h2>Siz ne derdiniz?</h2><p class="soft">106 yetişkinle yapılan ankette bu soruları sorduk. Çubuğu kaydırıp tahmininizi verin.</p><div id="t-liste"></div></div>
+  </section>
+
+  <section id="salon-sayfa" hidden>
+    <div id="salon"></div>
+    <div id="s-ust"><h1>Sergi salonu</h1><p id="s-durum" role="status">Salon hazırlanıyor</p></div>
+    <div id="s-bilgi" hidden></div>
+    <div id="s-alt"><button id="s-geri" class="dg">Önceki durak</button><button id="s-ileri" class="dg dolu">Sonraki durak</button><button id="s-ayir" class="dg">Armayı aç</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
+  </section>
+
+  <section id="yolculuk-sayfa" hidden>
+    <div id="yol"></div>
+    <div id="y-giris">
+      <h1>Sancağın yolculuğu</h1>
+      <p>Söğüt, Varna, İstanbul, Preveze, Viyana, Plevne ve armanın doğuşu. 7,5 dakika sürer. Sesi açın.</p>
+      <div class="dugmeler"><button id="y-vr" class="dg dolu" hidden>VR gözlükle başla</button><button id="y-ekran" class="dg">Ekranda izle</button></div>
+      <p id="y-durum" role="status"></p>
+      <fieldset><legend>Müzik</legend><div id="y-muzik"></div></fieldset>
+      <fieldset><legend>Hareket</legend><div><label><input type="radio" name="y-h" id="y-h1" value="0" checked> Coşkulu</label><label><input type="radio" name="y-h" id="y-h2" value="1"> Rahat, daha yavaş akar</label></div></fieldset>
+      <p class="y-not">Ayakta ya da oturarak izleyin. Siz yürümezsiniz, dünya yanınızdan akar. Sağ elinizde sancak, sol elinizde meşale vardır. Tetik topu ateşler. Sağ çubuk bölüm atlatır. Baş dönmesi olursa gözlüğü çıkarın.</p>
+      <details><summary>Neler gerçek, neler temsilî?</summary><p>Tarihler ve olaylar yayınlara dayanır. Viyana iki kuşatmada da alınamadı, Roma’ya varılmadı, Plevne 10 Aralık 1877’de düştü. Figürler, yapılar, gemiler ve savaş sahneleri temsilîdir. İlk sahnelerdeki sancak desenleri de temsilîdir, dönemin belgelenmiş örnekleri değildir. Arma 1897 çiziminden gelir. Parça adları 1905 tarifnamesine dayanır, kısa anlamlar sadeleştirilmiştir. Anlatıcı bilgisayar sesidir. Marşların çoğu anlatılan savaşlardan sonra bestelenmiştir.</p>
+      <p>Kaynaklar: TDV İslâm Ansiklopedisi, “Varna Muharebesi”, “Otranto Seferi”, “Preveze Deniz Muharebesi” ve “Plevne Muharebeleri” maddeleri; BOA, İ.RSM, 7/61; BOA, Y.A.RES, 135/22. Kıyı çizgileri: Natural Earth.</p></details>
+    </div>
+    <div id="y-alt" hidden><button id="y-geri" class="dg">Önceki bölüm</button><span id="y-ad"></span><button id="y-ileri" class="dg">Sonraki bölüm</button><button id="y-dur" class="dg" aria-pressed="false">Duraklat</button><button id="y-cik" class="dg">Bitir</button></div>
+  </section>
+
+  <section id="parca3b" class="sayfa" hidden>
+    <h1>3B parçalar</h1>
+    <p class="giris-p">Proje için tasarlanıp yazıcıdan basılan parçalar. Sürükleyerek çevirin, iki parmakla ya da tekerlekle yaklaştırın.</p>
+    <div id="u-izgara"><div id="u-sol"><div id="u-tuval"><div id="u-mesaj" role="status" hidden></div></div><div id="u-ad"></div></div><div id="u-liste"></div></div>
+    <p id="u-stl"></p>
+  </section>
+
+  <section id="film-sayfa" class="sayfa" hidden>
+    <h1>Armanın serüveni</h1>
+    <video id="video" controls playsinline preload="none" poster="film-kapak.jpg" src="film.mp4"></video>
+    <p class="soft">75 saniye. Müzik içerir.</p>
+    <h2>Fragman</h2>
+    <video controls playsinline preload="none" poster="fragman-kapak.jpg" src="fragman.mp4"></video>
+    <p class="soft">51 saniye. İnsanlı sahneler temsilî canlandırmadır.</p>
+  </section>
+
+  <section id="cocuk" class="sayfa" hidden>
+    <h1>Çocuk menüsü</h1>
+    <div id="c-menu">
+      <a href="#cizgi-film" class="c1"><img src="cizgi-kapak.jpg" alt="" width="640" height="360"><b>Çizgi film</b><span>Elif, Can ve sandıktaki kart</span></a>
+      <a href="#bulmaca" class="c2"><img src="parca/terazi.webp" alt=""><b>Bilmece</b><span>İpucunu oku, parçayı bul</span></a>
+      <a href="#boyama" class="c3"><img src="parca/cicek.webp" alt=""><b>Boyama</b><span>Armayı kendi renklerinle boya</span></a>
+      <a href="#salon" class="c4"><img src="parca/kalkan.webp" alt=""><b>Sergi salonu</b><span>İçinde yürü, parçaları çevir</span></a>
+    </div>
+  </section>
+  <section id="cizgi" class="sayfa" hidden>
+    <p><a href="#cocuk">Çocuk menüsü</a></p>
+    <h1>Sandıktaki kart</h1>
+    <video id="c-video" controls playsinline preload="none" poster="cizgi-kapak.jpg" src="cizgi-film.mp4"></video>
+    <p class="soft">98 saniye, altyazılı. Elif, Can ve dedeleri kurmaca kişilerdir. Anlatılan tarihler ve armanın parçaları arşiv belgelerine dayanır.</p>
+    <p class="dugmeler"><a class="dg dolu" href="#bulmaca">Şimdi sen bul</a><a class="dg" href="#boyama">Armayı boya</a></p>
+  </section>
+  <section id="boya-sayfa" class="sayfa" hidden>
+    <p><a href="#cocuk">Çocuk menüsü</a></p>
+    <h1>Armayı boya</h1>
+    <div id="b-alan"><svg id="boya" viewBox="0 10 1392 1590" role="group" aria-label="Boyanacak arma"></svg>
+    <div><p>Bir renk seç, sonra bir parçaya dokun.</p><div id="palet" role="group" aria-label="Renkler"></div>
+    <div class="dugmeler"><button id="b-belge" class="dg">Belgedeki renkler</button><button id="b-sil" class="dg">Baştan başla</button></div><p id="b-not" class="soft" role="status"></p></div></div>
+  </section>
+</main>
+<footer id="alt">Anlamlar iki ayrı başlıkta verilir: tarifnamenin kendi yazdığı ve sonraki yayınların yüklediği.</footer>
+<div id="fon"><div id="fon-liste" hidden><h2>Müzik</h2><div id="fon-sec"></div><p>Ezgiler: SymbTr nota derlemesi (CC BY-NC-SA 4.0). Düzenleme ve çalgılar bilgisayarda üretildi.</p></div><button id="fon-ac" aria-pressed="false">Müzik kapalı</button><button id="fon-menu" aria-expanded="false" aria-controls="fon-liste">Seç</button></div>
+<script src="veri.js"></script>
+<script src="arma.js"></script>
+<script src="parca/kutular.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
