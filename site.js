@@ -29,7 +29,7 @@ function yerlestir() {
 $("ayir").onclick = () => { acik = !acik; $("ayir").setAttribute("aria-pressed", acik); $("ayir").textContent = acik ? "Birleştir" : "Parçalara ayır"; yerlestir(); };
 
 function sayac() {
-  $("sayac").innerHTML = gorulen.size === SIRA.length ? "<b>36</b> parçanın hepsini keşfettiniz" : `<b>${gorulen.size}</b> / ${SIRA.length} parça keşfedildi`;
+  $("sayac").textContent = gorulen.size === SIRA.length ? "Bütün parçaları keşfettiniz" : "Keşfettiğiniz parçalar";
   $("dolu").style.width = gorulen.size / SIRA.length * 100 + "%";
   document.querySelectorAll("#gruplar [data-id],#sorular [data-id]").forEach(b => b.classList.toggle("goruldu", gorulen.has(b.dataset.id)));
 }
