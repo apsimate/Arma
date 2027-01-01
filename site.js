@@ -171,46 +171,17 @@ async function salonGoster() {
 }
 $("s-geri").onclick = () => sal?.git(-1); $("s-ileri").onclick = () => sal?.git(1); $("s-ayir").onclick = () => sal?.ayir(); $("s-vr").onclick = () => sal?.vr();
 
-/* ---------- VR yolculuğu ---------- */
-const betikYukle = a => new Promise((r, h) => { const b = document.createElement("script"); b.src = a; b.onload = r; b.onerror = () => { b.remove(); h(new Error(a + " yüklenemedi")); }; document.head.append(b); });
-let yol = null, yolSoz = null, yolAcik = false;
-const MUZIKLER = [["0_yolculuk_karisik", "Yolculuk müziği", "her sahneye ayrı parça"], ["1_ceddin_deden", "Ceddin Deden", "Kaptanzâde Ali Rıza Bey"], ["2_gafil_ne_bilir", "Gafil Ne Bilir", "Muallim İsmail Hakkı Bey"], ["3_tuna_nehri_plevne", "Tuna Nehri (Plevne)", "anonim"], ["4_estergon_kalesi", "Estergon Kalesi", "anonim"], ["5_mehter_havasi_17yy", "Eski mehter havası", "Zurnazen Dağî Ahmed Çelebi"], ["6_sefer_ozgun", "Sefer", "bu yolculuk için üretildi"]];
-$("y-muzik").innerHTML = MUZIKLER.map((m, i) => `<label><input type="radio" name="y-m" id="y-m${i}" value="${i}"${i ? "" : " checked"}> ${m[1]} <small>${m[2]}</small></label>`).join("");
-const yolDurum = m => { $("y-durum").textContent = m; };
-async function yolGoster() {
-  fonSustur(true); if (yolAcik) return;
-  try {
-    yolSoz ??= betikYukle("yolculuk/yolculuk.js").then(() => location.protocol === "file:" ? betikYukle("uc/resimler.js") : 0).then(() => Yolculuk.kur($("yol"), { yol: "yolculuk/", kutu: KUTU, sira: ARMA.map(p => p.id), resim: a => window.RESIM_VERI?.[a] ?? a }));
-    yolDurum("Sahne hazırlanıyor"); yol = await yolSoz; yolDurum("");
-    yol.bolum = i => { $("y-ad").textContent = yol.BOLUM[i][1]; }; yol.cikti = yolBitir;
-    if (document.body.dataset.v === "yolculuk" && !yolAcik) yol.kapakta();
-    const gozluk = /OculusBrowser|Quest|Pico|Vision/i.test(navigator.userAgent), yok = m => { if (gozluk) yolDurum(m); };
-    if (!navigator.xr) yok("Bu tarayıcı VR modunu desteklemiyor."); else navigator.xr.isSessionSupported("immersive-vr").then(o => { $("y-vr").hidden = !o; $("y-ekran").classList.toggle("dolu", !o); if (!o) yok("VR modu bu gözlükte bulunamadı."); }).catch(() => yok("Bu adres VR moduna izin vermiyor."));
-  } catch (h) { console.error(h); yolSoz = null; yolDurum("Yolculuk bu cihazda açılamadı. Üç boyut desteği olan bir tarayıcı deneyin."); }
-}
-async function yolBasla(vr) {
-  if (!yol) return; yolDurum("Sesler yükleniyor"); const sec = a => +document.querySelector(`input[name=${a}]:checked`).value;
-  try { yolAcik = true; if (!vr) yolArayuz(true); await yol.basla({ vr, muzik: sec("y-m"), rahat: !!sec("y-h"), ilerle: o => yolDurum(`Sesler yükleniyor, yüzde ${Math.round(o * 100)}`) }); yolArayuz(true); yolDurum(""); if (document.body.dataset.v !== "yolculuk") yolKapat(); }
-  catch (h) { console.error(h); yolAcik = false; yolArayuz(false); yolDurum(vr ? "VR modu açılamadı. Gözlüğün izin sorusunu onaylayıp yeniden deneyin." : "Yolculuk başlatılamadı. Sayfayı yenileyin."); }
-}
-function yolArayuz(a) { $("y-giris").hidden = a; $("y-alt").hidden = !a; $("y-dur").textContent = "Duraklat"; $("y-dur").setAttribute("aria-pressed", false); }
-function yolBitir() { if (!yolAcik) return; yolAcik = false; yol.dur(); yolArayuz(false); if (document.body.dataset.v === "yolculuk") yol.kapakta(); }
-function yolKapat() { fonSustur(false); if (!yol) return; if (yolAcik) { yolAcik = false; yol.dur(); yolArayuz(false); } yol.kapakDur(); }
-$("y-vr").onclick = () => yolBasla(true); $("y-ekran").onclick = () => yolBasla(false); $("y-cik").onclick = yolBitir;
-$("y-geri").onclick = () => yol?.atla(-1); $("y-ileri").onclick = () => yol?.atla(1);
-$("y-dur").onclick = e => { const a = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", a); e.target.textContent = a ? "Sürdür" : "Duraklat"; yol?.duraklat(a); };
-
 /* ---------- sabit fon müziği: ilk tıklamayla başlar ---------- */
+const MUZIKLER = [["1_ceddin_deden", "Ceddin Deden", "Kaptanzâde Ali Rıza Bey"], ["2_gafil_ne_bilir", "Gafil Ne Bilir", "Muallim İsmail Hakkı Bey"], ["3_tuna_nehri_plevne", "Tuna Nehri (Plevne)", "anonim"], ["4_estergon_kalesi", "Estergon Kalesi", "anonim"], ["5_mehter_havasi_17yy", "Eski mehter havası", "Zurnazen Dağî Ahmed Çelebi"], ["6_sefer_ozgun", "Sefer", "bu site için üretildi"]];
 const fon = new Audio(); fon.loop = true; fon.volume = .3; fon.preload = "none";
-let fonIstek = oku("fon", 1) !== 0, fonParca = Math.min(6, Math.max(1, +oku("fon-parca", 1) || 1)), fonSus = false;
+let fonIstek = oku("fon", 1) !== 0, fonParca = Math.min(6, Math.max(1, +oku("fon-parca", 1) || 1)) - 1;
 const fonYaz = () => { const a = !fon.paused; $("fon-ac").textContent = a ? "Müzik açık" : "Müzik kapalı"; $("fon-ac").setAttribute("aria-pressed", a); };
-const fonSec = () => { fon.src = `yolculuk/muzik/${MUZIKLER[fonParca][0]}.mp3`; };
-function fonCal() { if (!fonIstek || fonSus || [...document.querySelectorAll("video")].some(f => !f.paused)) return; if (!fon.src) fonSec(); fon.play().catch(() => {}); }
-function fonSustur(a) { fonSus = a; $("fon").hidden = a; if (a) { fon.pause(); $("fon-liste").hidden = true; } else fonCal(); }
+const fonSec = () => { fon.src = `muzik/${MUZIKLER[fonParca][0]}.mp3`; };
+function fonCal() { if (!fonIstek || [...document.querySelectorAll("video")].some(f => !f.paused)) return; if (!fon.src) fonSec(); fon.play().catch(() => {}); }
 fon.onplay = fon.onpause = fonYaz;
-$("fon-sec").innerHTML = MUZIKLER.slice(1).map((m, i) => `<button data-i="${i + 1}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join("");
+$("fon-sec").innerHTML = MUZIKLER.map((m, i) => `<button data-i="${i}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join("");
 const fonIsaret = () => $("fon-sec").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === fonParca)); fonIsaret();
-$("fon-sec").onclick = e => { const b = e.target.closest("button"); if (!b) return; fonParca = +b.dataset.i; yaz("fon-parca", fonParca); fonIstek = true; yaz("fon", 1); fonSec(); fonCal(); fonIsaret(); };
+$("fon-sec").onclick = e => { const b = e.target.closest("button"); if (!b) return; fonParca = +b.dataset.i; yaz("fon-parca", fonParca + 1); fonIstek = true; yaz("fon", 1); fonSec(); fonCal(); fonIsaret(); };
 $("fon-ac").onclick = () => { fonIstek = fon.paused; yaz("fon", fonIstek ? 1 : 0); fonIstek ? fonCal() : fon.pause(); };
 $("fon-menu").onclick = () => { const a = $("fon-liste").hidden; $("fon-liste").hidden = !a; $("fon-menu").setAttribute("aria-expanded", a); };
 addEventListener("click", e => { if (!e.target.closest("#fon")) fonCal(); }, { once: true });
@@ -218,7 +189,7 @@ document.querySelectorAll("video").forEach(f => { f.addEventListener("play", () 
 document.addEventListener("visibilitychange", () => document.hidden ? fon.pause() : fonBasladi && fonCal()); let fonBasladi = false; fon.addEventListener("play", () => fonBasladi = true);
 
 /* ---------- yönlendirme ---------- */
-const SAYFA = { "arma-sayfa": "arma", bulmaca: "arma", seruven: "seruven", salon: "salon", yolculuk: "yolculuk", "parcalar-3b": "parca3b", film: "film", cocuk: "cocuk", "cizgi-film": "cizgi", animasyon: "cizgi", boyama: "boyama" };
+const SAYFA = { "arma-sayfa": "arma", bulmaca: "arma", seruven: "seruven", salon: "salon", yolculuk: "salon", "parcalar-3b": "parca3b", film: "film", cocuk: "cocuk", "cizgi-film": "cizgi", animasyon: "cizgi", boyama: "boyama" };
 function goster() {
   const h = location.hash.slice(1), eski = document.body.dataset.v;
   secili = h.startsWith("p-") ? SIRA.find(i => kod(i) === h.slice(2)) : null;
@@ -229,7 +200,7 @@ function goster() {
   $("giris").hidden = v !== "giris"; $("arac").hidden = v !== "arma";
   for (const i of ["karsi", "liste", "belge"]) $(i).hidden = v !== "arma";
   $("alt").hidden = v !== "arma";
-  for (const [i, k] of [["seruven", "seruven"], ["salon-sayfa", "salon"], ["yolculuk-sayfa", "yolculuk"], ["parca3b", "parca3b"], ["film-sayfa", "film"], ["cocuk", "cocuk"], ["cizgi", "cizgi"], ["boya-sayfa", "boyama"]]) $(i).hidden = v !== k;
+  for (const [i, k] of [["seruven", "seruven"], ["salon-sayfa", "salon"], ["parca3b", "parca3b"], ["film-sayfa", "film"], ["cocuk", "cocuk"], ["cizgi", "cizgi"], ["boya-sayfa", "boyama"]]) $(i).hidden = v !== k;
   if (eski !== v) document.querySelectorAll("video").forEach(f => f.pause());
   const n = { arma: "arma-sayfa", parca3b: "arma-sayfa", cizgi: "cocuk", boyama: "cocuk" }[v] || v;
   document.querySelectorAll("nav a").forEach(a => a.hash === "#" + (h === "bulmaca" ? "cocuk" : n) ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -241,7 +212,6 @@ function goster() {
   if (v === "boyama") boyaKur();
   if (mo) model = mo[0];
   if (v === "parca3b") modelGoster(); else gor?.calis(false);
-  if (v === "yolculuk") yolGoster(); else yolKapat();
   if (v === "salon") salonGoster(); else sal?.calis(false);
   if (eski !== v || secili) scrollTo(0, 0);
 }

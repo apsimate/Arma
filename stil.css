@@ -141,19 +141,8 @@ details img{max-width:100%;width:620px;display:block;margin-bottom:20px}details 
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-/* VR yolculuğu */
-#yolculuk-sayfa{position:relative;min-height:calc(100dvh - 64px);background:#07080f;color:#fff;overflow:hidden;display:grid}
-#yol{position:absolute;inset:0;touch-action:none;cursor:grab}#yol canvas{display:block}
-#y-giris{position:relative;align-self:center;width:min(560px,100%);padding:28px max(18px,3.5vw);background:linear-gradient(90deg,#07080fe6,#07080fb0 75%,#07080f00);pointer-events:none}
-#y-giris>*{pointer-events:auto}#y-giris h1{font-size:clamp(40px,5.4vw,64px);color:#f3c868}#y-giris>p{margin-top:12px;max-width:46ch}
-#y-giris .dg,#y-alt .dg{background:#07080fd9;border-color:#fff9;color:#fff}#y-giris .dolu{background:var(--red2);border-color:var(--red2);font-weight:600}#y-giris .dg:hover,#y-alt .dg:hover{background:#fff;color:#111}
-#y-giris fieldset{border:0;border-top:1px solid #fff4;margin:16px 0 0;padding:8px 0 0}#y-giris legend{float:left;width:100%;font-weight:600}
-#y-giris fieldset div{clear:both;display:flex;flex-wrap:wrap;gap:0 20px}#y-giris label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}#y-giris input{width:19px;height:19px;accent-color:#e0a63a}#y-giris small{color:#c9cad2;font-size:15px}
-#y-durum:empty{display:none}#y-giris .y-not,#y-giris details{font-size:16px;color:#dddde4}#y-giris details{margin-top:12px}#y-giris summary{min-height:44px;line-height:44px;cursor:pointer}#y-giris details p+p{margin-top:8px}
-#y-alt{position:absolute;left:0;right:0;bottom:16px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;padding:0 12px}#y-ad{min-width:10em;text-align:center;text-shadow:0 1px 6px #000}
 /* fon müziği */
 #fon{position:fixed;z-index:4;left:14px;bottom:14px;display:flex;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;max-width:min(330px,calc(100vw - 28px));box-shadow:0 4px 18px #0002}
 #fon>button{min-height:44px;padding:0 14px;font-size:16px}#fon>button+button{border-left:1px solid var(--line)}#fon>button:hover{color:var(--red)}
 #fon-liste{flex:1 0 100%;padding:14px 14px 10px;border-bottom:1px solid var(--line);max-height:60dvh;overflow:auto}#fon-liste h2{font-size:24px;margin-bottom:6px}#fon-liste p{font-size:14px;color:var(--soft);margin-top:8px}
 #fon-sec button{display:grid;width:100%;min-height:50px;align-content:center;border-top:1px solid var(--line)}#fon-sec span{font-size:15px;color:var(--soft)}#fon-sec b{font-weight:600}#fon-sec button[aria-pressed=true] b{color:var(--red)}
-@media(max-width:800px){#yolculuk-sayfa{min-height:calc(100dvh - 90px)}#y-giris{background:#07080fc4}}
