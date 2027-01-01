@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arma-i Osmanî</title>
-<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, üç boyutlu sergi salonu, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
+<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, VR gözlükle ya da ekranda gezilen müzikli müze, kubbe gösterisi, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="stil.css">
@@ -11,7 +11,7 @@
 <body data-v="giris">
 <header id="ust">
   <a href="#giris">Arma-i Osmanî</a>
-  <nav><a href="#arma-sayfa">Arma</a><a href="#seruven">Serüven</a><a href="#salon">Sergi salonu</a><a href="#film">Film</a><a href="#cocuk">Çocuklar</a></nav>
+  <nav><a href="#arma-sayfa">Arma</a><a href="#seruven">Serüven</a><a href="#muze">Müze</a><a href="#film">Film</a><a href="#cocuk">Çocuklar</a></nav>
 </header>
 <main>
   <section id="sahne">
@@ -25,7 +25,7 @@
       <ul>
         <li><a href="#arma-sayfa"><b>Web sitesi</b><span>Parçalara dokunun, ayırın, keşfedin</span></a></li>
         <li><a href="#film"><b>Film</b><span>Armanın serüveni, 75 saniye</span></a></li>
-        <li><a href="#salon"><b>Sergi salonu</b><span>İçinde yürüyün, VR gözlükle girin</span></a></li>
+        <li><a href="#muze"><b>VR müze</b><span>Kubbenin altında gezin, gösteriyi izleyin</span></a></li>
         <li><a href="#cizgi-film"><b>Animasyon</b><span>Elif ile Can sandıktaki kartı buluyor</span></a></li>
       </ul>
       <p class="yan"><a href="#parcalar-3b">3B parçalar</a><a href="#cocuk">Çocuk menüsü</a></p>
@@ -69,9 +69,19 @@
 
   <section id="salon-sayfa" hidden>
     <div id="salon"></div>
-    <div id="s-ust"><h1>Sergi salonu</h1><p id="s-durum" role="status">Salon hazırlanıyor</p></div>
+    <div id="m-giris">
+      <h1>Arma Müzesi</h1>
+      <p>Üç salon, 25 belge ve görsel, 23 üç boyutlu parça ve kubbenin altında 36 parçalı dev arma.</p>
+      <div class="dugmeler"><button id="m-vr" class="dg dolu" hidden>VR gözlükle gir</button><button id="m-gezi" class="dg">Rehberli gezi</button><button id="m-serbest" class="dg">Kendim gezeyim</button></div>
+      <p id="s-durum" role="status">Müze hazırlanıyor</p>
+      <div class="cubuk" id="m-cubuk"><i></i></div>
+      <label id="m-muzik">Kubbenin altında çalacak müzik <select></select></label>
+      <details><summary>Nasıl gezilir?</summary><p>Ekranda: sürükleyip bakın, yere ya da esere tıklayın. Ok tuşlarıyla da yürüyebilirsiniz.</p><p>Gözlükte: ışını yere ya da esere tutup tetiğe basın. Sol çubuk yürütür, sağ çubuk döndürür. Hazine salonunda yandaki kavrama düğmesiyle parçayı elinize alın. Baş dönmesi olursa çubuk yerine tetikle ilerleyin.</p></details>
+      <details><summary>Neler gerçek, neler temsilî?</summary><p>Belgeler ve görseller gerçektir, kaynakları etiketlerinde yazar. Müzenin yapısı ve süslemeleri bu proje için tasarlandı, var olan bir binayı göstermez. Armanın renklerinde sancaklar ve ışınlar tarifnameye, diğerleri 1908 kartpostalına dayanır. Gösterideki uzun sancaklar temsilîdir. Anlatıcı bilgisayar sesidir.</p></details>
+    </div>
+    <div id="s-ust" hidden><h1 id="s-ad">Giriş</h1></div>
     <div id="s-bilgi" hidden></div>
-    <div id="s-alt"><button id="s-geri" class="dg">Önceki durak</button><button id="s-ileri" class="dg dolu">Sonraki durak</button><button id="s-ayir" class="dg">Armayı aç</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
+    <div id="s-alt" hidden><button id="s-geri" class="dg">Önceki eser</button><button id="s-ileri" class="dg dolu">Sonraki eser</button><button id="s-gos" class="dg">Kubbe gösterisi</button><button id="s-tur" class="dg" aria-pressed="false">Rehberli gezi</button><button id="s-soz" class="dg" aria-pressed="true">Anlatım açık</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
   </section>
 
   <section id="parca3b" class="sayfa" hidden>
@@ -88,6 +98,9 @@
     <h2>Fragman</h2>
     <video controls playsinline preload="none" poster="fragman-kapak.jpg" src="fragman.mp4"></video>
     <p class="soft">51 saniye. İnsanlı sahneler temsilî canlandırmadır.</p>
+    <h2>Müzenin tanıtımı</h2>
+    <video controls playsinline preload="none" poster="muze-kapak.jpg" src="muze-tanitim.mp4"></video>
+    <p class="soft">1 dakika 52 saniye, müzikli. <a href="#muze">Müzeye girin</a></p>
   </section>
 
   <section id="cocuk" class="sayfa" hidden>
@@ -96,7 +109,7 @@
       <a href="#cizgi-film" class="c1"><img src="cizgi-kapak.jpg" alt="" width="640" height="360"><b>Çizgi film</b><span>Elif, Can ve sandıktaki kart</span></a>
       <a href="#bulmaca" class="c2"><img src="parca/terazi.webp" alt=""><b>Bilmece</b><span>İpucunu oku, parçayı bul</span></a>
       <a href="#boyama" class="c3"><img src="parca/cicek.webp" alt=""><b>Boyama</b><span>Armayı kendi renklerinle boya</span></a>
-      <a href="#salon" class="c4"><img src="parca/kalkan.webp" alt=""><b>Sergi salonu</b><span>İçinde yürü, parçaları çevir</span></a>
+      <a href="#muze" class="c4"><img src="parca/kalkan.webp" alt=""><b>Müze</b><span>Kapıları aç, kubbenin altına gir</span></a>
     </div>
   </section>
   <section id="cizgi" class="sayfa" hidden>
