@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arma-i Osmanî</title>
-<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, üç boyutlu sergi salonu, VR gözlükle izlenen tarih yolculuğu, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
+<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, üç boyutlu sergi salonu, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="stil.css">
@@ -11,7 +11,7 @@
 <body data-v="giris">
 <header id="ust">
   <a href="#giris">Arma-i Osmanî</a>
-  <nav><a href="#arma-sayfa">Arma</a><a href="#seruven">Serüven</a><a href="#yolculuk">Yolculuk</a><a href="#salon">Sergi salonu</a><a href="#film">Film</a><a href="#cocuk">Çocuklar</a></nav>
+  <nav><a href="#arma-sayfa">Arma</a><a href="#seruven">Serüven</a><a href="#salon">Sergi salonu</a><a href="#film">Film</a><a href="#cocuk">Çocuklar</a></nav>
 </header>
 <main>
   <section id="sahne">
@@ -25,10 +25,10 @@
       <ul>
         <li><a href="#arma-sayfa"><b>Web sitesi</b><span>Parçalara dokunun, ayırın, keşfedin</span></a></li>
         <li><a href="#film"><b>Film</b><span>Armanın serüveni, 75 saniye</span></a></li>
-        <li><a href="#yolculuk"><b>VR yolculuğu</b><span>Söğüt’ten Plevne’ye, sancak elinizde</span></a></li>
+        <li><a href="#salon"><b>Sergi salonu</b><span>İçinde yürüyün, VR gözlükle girin</span></a></li>
         <li><a href="#cizgi-film"><b>Animasyon</b><span>Elif ile Can sandıktaki kartı buluyor</span></a></li>
       </ul>
-      <p class="yan"><a href="#salon">Sergi salonunu gezin</a><a href="#cocuk">Çocuk menüsü</a></p>
+      <p class="yan"><a href="#parcalar-3b">3B parçalar</a><a href="#cocuk">Çocuk menüsü</a></p>
     </div>
     <div id="arac">
       <p id="sayac"><b>0</b> / 36 parça keşfedildi</p>
@@ -72,22 +72,6 @@
     <div id="s-ust"><h1>Sergi salonu</h1><p id="s-durum" role="status">Salon hazırlanıyor</p></div>
     <div id="s-bilgi" hidden></div>
     <div id="s-alt"><button id="s-geri" class="dg">Önceki durak</button><button id="s-ileri" class="dg dolu">Sonraki durak</button><button id="s-ayir" class="dg">Armayı aç</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
-  </section>
-
-  <section id="yolculuk-sayfa" hidden>
-    <div id="yol"></div>
-    <div id="y-giris">
-      <h1>Sancağın yolculuğu</h1>
-      <p>Söğüt, Varna, İstanbul, Preveze, Viyana, Plevne ve armanın doğuşu. 7,5 dakika sürer. Sesi açın.</p>
-      <div class="dugmeler"><button id="y-vr" class="dg dolu" hidden>VR gözlükle başla</button><button id="y-ekran" class="dg">Ekranda izle</button></div>
-      <p id="y-durum" role="status"></p>
-      <fieldset><legend>Müzik</legend><div id="y-muzik"></div></fieldset>
-      <fieldset><legend>Hareket</legend><div><label><input type="radio" name="y-h" id="y-h1" value="0" checked> Coşkulu</label><label><input type="radio" name="y-h" id="y-h2" value="1"> Rahat, daha yavaş akar</label></div></fieldset>
-      <p class="y-not">Ayakta ya da oturarak izleyin. Siz yürümezsiniz, dünya yanınızdan akar. Sağ elinizde sancak, sol elinizde meşale vardır. Tetik topu ateşler. Sağ çubuk bölüm atlatır. Baş dönmesi olursa gözlüğü çıkarın.</p>
-      <details><summary>Neler gerçek, neler temsilî?</summary><p>Tarihler ve olaylar yayınlara dayanır. Viyana iki kuşatmada da alınamadı, Roma’ya varılmadı, Plevne 10 Aralık 1877’de düştü. Figürler, yapılar, gemiler ve savaş sahneleri temsilîdir. İlk sahnelerdeki sancak desenleri de temsilîdir, dönemin belgelenmiş örnekleri değildir. Arma 1897 çiziminden gelir. Parça adları 1905 tarifnamesine dayanır, kısa anlamlar sadeleştirilmiştir. Anlatıcı bilgisayar sesidir. Marşların çoğu anlatılan savaşlardan sonra bestelenmiştir.</p>
-      <p>Kaynaklar: TDV İslâm Ansiklopedisi, “Varna Muharebesi”, “Otranto Seferi”, “Preveze Deniz Muharebesi” ve “Plevne Muharebeleri” maddeleri; BOA, İ.RSM, 7/61; BOA, Y.A.RES, 135/22. Kıyı çizgileri: Natural Earth.</p></details>
-    </div>
-    <div id="y-alt" hidden><button id="y-geri" class="dg">Önceki bölüm</button><span id="y-ad"></span><button id="y-ileri" class="dg">Sonraki bölüm</button><button id="y-dur" class="dg" aria-pressed="false">Duraklat</button><button id="y-cik" class="dg">Bitir</button></div>
   </section>
 
   <section id="parca3b" class="sayfa" hidden>
