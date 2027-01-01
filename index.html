@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Arma-i Osmanî</title>
-<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, VR gözlükle ya da ekranda gezilen müzikli müze, kubbe gösterisi, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
+<meta name="claude:search" content="Osmanlı armasını anlatan etkileşimli sergi. Ziyaretçi renkli armanın 36 parçasına dokunur, parçaları ayırır, 1905 tarifnamesindeki okunuşu ve açık Türkçesini kenardan açılan panelde okur. Zaman çizelgesi, VR gözlükle ya da ekranda gezilen müzikli müze, fon müziği, 3B parçalar, film ve çocuklar için çizgi film, boyama ve bulmaca vardır.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Source+Sans+3:wght@400;600&display=swap">
 <link rel="stylesheet" href="stil.css">
@@ -25,7 +25,7 @@
       <ul>
         <li><a href="#arma-sayfa"><b>Web sitesi</b><span>Parçalara dokunun, ayırın, keşfedin</span></a></li>
         <li><a href="#film"><b>Film</b><span>Armanın serüveni, 75 saniye</span></a></li>
-        <li><a href="#muze"><b>VR müze</b><span>Kubbenin altında gezin, gösteriyi izleyin</span></a></li>
+        <li><a href="#muze"><b>VR müze</b><span>Kubbenin altında gezin, belgeleri görün</span></a></li>
         <li><a href="#cizgi-film"><b>Animasyon</b><span>Elif ile Can sandıktaki kartı buluyor</span></a></li>
       </ul>
       <p class="yan"><a href="#parcalar-3b">3B parçalar</a><a href="#cocuk">Çocuk menüsü</a></p>
@@ -71,17 +71,16 @@
     <div id="salon"></div>
     <div id="m-giris">
       <h1>Arma Müzesi</h1>
-      <p>Üç salon, 25 belge ve görsel, 23 üç boyutlu parça ve kubbenin altında 36 parçalı dev arma.</p>
+      <p>Kubbenin altında Arma-i Osmanî, üç salonda belgeler, nişanlar ve armanın izleri.</p>
       <div class="dugmeler"><button id="m-vr" class="dg dolu" hidden>VR gözlükle gir</button><button id="m-gezi" class="dg">Rehberli gezi</button><button id="m-serbest" class="dg">Kendim gezeyim</button></div>
       <p id="s-durum" role="status">Müze hazırlanıyor</p>
       <div class="cubuk" id="m-cubuk"><i></i></div>
-      <label id="m-muzik">Kubbenin altında çalacak müzik <select></select></label>
-      <details><summary>Nasıl gezilir?</summary><p>Ekranda: sürükleyip bakın, yere ya da esere tıklayın. Ok tuşlarıyla da yürüyebilirsiniz.</p><p>Gözlükte: ışını yere ya da esere tutup tetiğe basın. Sol çubuk yürütür, sağ çubuk döndürür. Hazine salonunda yandaki kavrama düğmesiyle parçayı elinize alın. Baş dönmesi olursa çubuk yerine tetikle ilerleyin.</p></details>
-      <details><summary>Neler gerçek, neler temsilî?</summary><p>Belgeler ve görseller gerçektir, kaynakları etiketlerinde yazar. Müzenin yapısı ve süslemeleri bu proje için tasarlandı, var olan bir binayı göstermez. Armanın renklerinde sancaklar ve ışınlar tarifnameye, diğerleri 1908 kartpostalına dayanır. Gösterideki uzun sancaklar temsilîdir. Anlatıcı bilgisayar sesidir.</p></details>
+      <details><summary>Nasıl gezilir?</summary><p>Ekranda: sürükleyip bakın, yere ya da esere tıklayın. Ok tuşlarıyla da yürüyebilirsiniz.</p><p>Gözlükte: ışını yere ya da esere tutup tetiğe basın. Sol çubuk yürütür, sağ çubuk döndürür. Baş dönmesi olursa çubuk yerine tetikle ilerleyin.</p></details>
+      <details><summary>Neler gerçek, neler temsilî?</summary><p>Belgeler ve görseller gerçektir, kaynakları etiketlerinde yazar. Müzenin yapısı ve süslemeleri bu proje için tasarlandı, var olan bir binayı göstermez. Armanın renklerinde sancaklar ve ışınlar tarifnameye, diğerleri 1908 kartpostalına dayanır. Anlatıcı bilgisayar sesidir.</p></details>
     </div>
     <div id="s-ust" hidden><h1 id="s-ad">Giriş</h1></div>
     <div id="s-bilgi" hidden></div>
-    <div id="s-alt" hidden><button id="s-geri" class="dg">Önceki eser</button><button id="s-ileri" class="dg dolu">Sonraki eser</button><button id="s-gos" class="dg">Kubbe gösterisi</button><button id="s-tur" class="dg" aria-pressed="false">Rehberli gezi</button><button id="s-soz" class="dg" aria-pressed="true">Anlatım açık</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
+    <div id="s-alt" hidden><button id="s-geri" class="dg">Önceki eser</button><button id="s-ileri" class="dg dolu">Sonraki eser</button><button id="s-tur" class="dg" aria-pressed="false">Rehberli gezi</button><button id="s-soz" class="dg" aria-pressed="true">Anlatım açık</button><button id="s-vr" class="dg" hidden>VR gözlükle gir</button></div>
   </section>
 
   <section id="parca3b" class="sayfa" hidden>
@@ -100,7 +99,7 @@
     <p class="soft">51 saniye. İnsanlı sahneler temsilî canlandırmadır.</p>
     <h2>Müzenin tanıtımı</h2>
     <video controls playsinline preload="none" poster="muze-kapak.jpg" src="muze-tanitim.mp4"></video>
-    <p class="soft">1 dakika 52 saniye, müzikli. <a href="#muze">Müzeye girin</a></p>
+    <p class="soft">78 saniye, müzikli. <a href="#muze">Müzeye girin</a></p>
   </section>
 
   <section id="cocuk" class="sayfa" hidden>
@@ -127,8 +126,8 @@
     <div class="dugmeler"><button id="b-belge" class="dg">Belgedeki renkler</button><button id="b-sil" class="dg">Baştan başla</button></div><p id="b-not" class="soft" role="status"></p></div></div>
   </section>
 </main>
-<footer id="alt">Anlamlar iki ayrı başlıkta verilir: tarifnamenin kendi yazdığı ve sonraki yayınların yüklediği.</footer>
-<div id="fon"><div id="fon-liste" hidden><h2>Müzik</h2><div id="fon-sec"></div><p>Ezgiler: SymbTr nota derlemesi (CC BY-NC-SA 4.0). Düzenleme ve çalgılar bilgisayarda üretildi.</p></div><button id="fon-ac" aria-pressed="false">Müzik kapalı</button><button id="fon-menu" aria-expanded="false" aria-controls="fon-liste">Seç</button></div>
+<footer id="alt">Anlamlar iki ayrı başlıkta verilir: tarifnamenin kendi yazdığı ve sonraki yayınların yüklediği.<br>Müzik: Ceddin Deden. Ezgi: SymbTr nota derlemesi (CC BY-NC-SA 4.0), düzenleme ve çalgılar bilgisayarda üretildi.</footer>
+<div id="fon"><button id="fon-ac" aria-pressed="false">Müzik kapalı</button></div>
 <script src="veri.js"></script>
 <script src="arma.js"></script>
 <script src="parca/kutular.js"></script>
