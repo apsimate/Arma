@@ -144,12 +144,9 @@ details img{max-width:100%;width:620px;display:block;margin-bottom:20px}details 
 /* fon müziği */
 #fon{position:fixed;z-index:4;left:14px;bottom:14px;display:flex;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:6px;max-width:min(330px,calc(100vw - 28px));box-shadow:0 4px 18px #0002}
 #fon>button{min-height:44px;padding:0 14px;font-size:16px}#fon>button+button{border-left:1px solid var(--line)}#fon>button:hover{color:var(--red)}
-#fon-liste{flex:1 0 100%;padding:14px 14px 10px;border-bottom:1px solid var(--line);max-height:60dvh;overflow:auto}#fon-liste h2{font-size:24px;margin-bottom:6px}#fon-liste p{font-size:14px;color:var(--soft);margin-top:8px}
-#fon-sec button{display:grid;width:100%;min-height:50px;align-content:center;border-top:1px solid var(--line)}#fon-sec span{font-size:15px;color:var(--soft)}#fon-sec b{font-weight:600}#fon-sec button[aria-pressed=true] b{color:var(--red)}
 
 #m-giris{position:absolute;z-index:2;left:max(18px,4vw);bottom:max(18px,5vh);width:min(520px,calc(100% - 36px));max-height:calc(100% - 36px);overflow:auto;padding:26px 28px;background:#14110fe6;border-radius:6px}
 #m-giris h1{font-size:clamp(40px,5vw,62px);line-height:1}#m-giris>p{margin:12px 0 18px;font-size:18px}#m-giris .dg{background:none;border-color:#fff9;color:#fff}#m-giris .dg:hover{background:#fff;color:#111}#m-giris .dolu{background:var(--red2);border-color:var(--red2)}#m-giris button:disabled{opacity:.45;pointer-events:none}
 #m-giris #s-durum{min-height:1.5em;margin:12px 0 0;font-size:16px}#m-giris .cubuk{background:#fff3}#m-giris .cubuk i{background:var(--gold)}#m-giris details{border-color:#fff4}#m-giris details p{font-size:16px;margin-bottom:10px}
-#m-muzik{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0;font-size:16px}#m-muzik select{min-height:44px;padding:0 10px;font:inherit;background:#2a2420;color:#fff;border:1px solid #fff6;border-radius:4px}
-#s-bilgi .kaynak-s{color:#d9c9a5}.gosteride #s-ust,.gosteride #s-bilgi,.gosteride #s-alt>:not(#s-gos){display:none}.gosteride #s-gos{opacity:.55}
+#s-bilgi .kaynak-s{color:#d9c9a5}
 @media(max-width:800px){#m-giris{left:10px;right:10px;bottom:10px;width:auto;padding:18px}#s-alt{gap:6px;bottom:10px}#s-alt .dg{min-height:44px;padding:0 11px;font-size:15px}#s-bilgi{bottom:172px;padding:12px 14px}#s-bilgi h2{font-size:22px}}

@@ -166,9 +166,8 @@ async function modelGoster() {
   }
 }
 /* ---------- müze ---------- */
-const MUZIKLER = [["1_ceddin_deden", "Ceddin Deden", "Kaptanzâde Ali Rıza Bey"], ["2_gafil_ne_bilir", "Gafil Ne Bilir", "Muallim İsmail Hakkı Bey"], ["3_tuna_nehri_plevne", "Tuna Nehri (Plevne)", "anonim"], ["4_estergon_kalesi", "Estergon Kalesi", "anonim"], ["5_mehter_havasi_17yy", "Eski mehter havası", "Zurnazen Dağî Ahmed Çelebi"], ["6_sefer_ozgun", "Sefer", "bu site için üretildi"], ["7_mahur_pesrev", "Mahur Peşrev", "Gazi Giray Han"], ["8_cecen_kizi", "Çeçen Kızı", "Tanburî Cemil Bey"], ["9_yine_bir_gulnihal", "Yine Bir Gülnihal", "Dede Efendi"], ["10_nikriz_sirto", "Nikriz Sirto", "Tanburî Cemil Bey"]];
 const betikYukle = a => new Promise((r, h) => { const b = document.createElement("script"); b.src = a; b.onload = r; b.onerror = () => { b.remove(); h(new Error(a + " yüklenemedi")); }; document.head.append(b); });
-const SALON = { V: "Kapı önü", R: "Kubbeli salon", N: "Serüven salonu", W: "Hazine salonu", E: "Arma her yerde" };
+const SALON = { V: "Kapı önü", R: "Kubbeli salon", N: "Serüven salonu", W: "Nişan salonu", E: "Arma her yerde" };
 const mDurum = (m, o) => { $("s-durum").textContent = m; $("m-cubuk").hidden = o === undefined; if (o !== undefined) $("m-cubuk").firstElementChild.style.width = o * 100 + "%"; };
 const mHazir = a => { for (const i of ["m-gezi", "m-serbest", "m-vr"]) $(i).disabled = !a; };
 mHazir(false);
@@ -180,10 +179,9 @@ async function salonGoster() {
   if (location.protocol === "file:") return mDurum("Müze yalnız internet adresinden açılır: apsimate.github.io/Arma/#muze");
   try {
     salSoz ??= betikYukle("muze/muze.js").then(() => ArmaMuze.kur($("salon"), {
-      film: ["fragman.mp4", "film.mp4"], bilgi: sBilgi, salon: b => { $("s-ad").textContent = SALON[b]; },
-      tur: a => { $("s-tur").textContent = a ? "Geziyi bitir" : "Rehberli gezi"; $("s-tur").setAttribute("aria-pressed", a); },
-      gosteri: a => { $("salon-sayfa").classList.toggle("gosteride", a); $("s-gos").textContent = a ? "Gösteriyi geç" : "Kubbe gösterisi"; }
-    }, { orta: MUZIKLER[+$("m-muzik").querySelector("select").value][0], ilerle: o => mDurum("Müze hazırlanıyor", o) }));
+      film: ["muze-tanitim.mp4"], bilgi: sBilgi, salon: b => { $("s-ad").textContent = SALON[b]; },
+      tur: a => { $("s-tur").textContent = a ? "Geziyi bitir" : "Rehberli gezi"; $("s-tur").setAttribute("aria-pressed", a); }
+    }, { orta: "1_ceddin_deden", ilerle: o => mDurum("Müze hazırlanıyor", o) }));
     sal = await salSoz; if (!sal.basladi) { mDurum(""); mHazir(true); } sal.calis(document.body.dataset.v === "salon");
     const gozluk = /OculusBrowser|Quest|Pico|Vision/i.test(navigator.userAgent), yok = m => { if (gozluk) mDurum(m); };
     if (!navigator.xr) yok("Bu tarayıcı VR modunu desteklemiyor."); else navigator.xr.isSessionSupported("immersive-vr").then(o => { $("m-vr").hidden = $("s-vr").hidden = !o; $("m-gezi").classList.toggle("dolu", !o); if (!o) yok("VR modu bu gözlükte bulunamadı."); }).catch(() => yok("Bu adres VR moduna izin vermiyor."));
@@ -196,25 +194,18 @@ async function muzeBasla(o) {
 const muzeAc = o => { if (!sal) return; if (!o.vr) { $("m-giris").hidden = true; $("s-alt").hidden = $("s-ust").hidden = false; } muzeBasla(o); };
 $("m-vr").onclick = $("s-vr").onclick = () => muzeAc({ vr: true }); $("m-gezi").onclick = () => muzeAc({ gezi: true }); $("m-serbest").onclick = () => muzeAc({});
 $("s-geri").onclick = () => sal?.git(-1); $("s-ileri").onclick = () => sal?.git(1);
-$("s-gos").onclick = () => { if (!sal) return; sal.gos ? sal.bitirGosteri() : sal.gosteri(); }; $("s-tur").onclick = () => { if (!sal) return; sal.tur ? sal.turDur() : sal.gezi(); };
+$("s-tur").onclick = () => { if (!sal) return; sal.tur ? sal.turDur() : sal.gezi(); };
 $("s-soz").onclick = e => { const a = e.target.getAttribute("aria-pressed") !== "true"; e.target.setAttribute("aria-pressed", a); e.target.textContent = a ? "Anlatım açık" : "Anlatım kapalı"; sal?.S.rehber(a); };
 
 /* ---------- sabit fon müziği: ilk tıklamayla başlar ---------- */
 
 let fonBasladi = false; const fon = new Audio(); fon.loop = true; fon.volume = .3; fon.preload = "none";
-let fonIstek = oku("fon", 1) !== 0, fonParca = Math.min(10, Math.max(1, +oku("fon-parca", 1) || 1)) - 1, fonSus = false;
+let fonIstek = oku("fon", 1) !== 0, fonSus = false;
 const fonYaz = () => { const a = !fon.paused; $("fon-ac").textContent = a ? "Müzik açık" : "Müzik kapalı"; $("fon-ac").setAttribute("aria-pressed", a); };
-const fonSec = () => { fon.src = `muzik/${MUZIKLER[fonParca][0]}.mp3`; };
-function fonSustur(a) { if (fonSus === a) return; fonSus = a; $("fon").hidden = a; if (a) { fon.pause(); $("fon-liste").hidden = true; } else if (fonBasladi) fonCal(); }
-function fonCal() { if (!fonIstek || fonSus || [...document.querySelectorAll("video")].some(f => !f.paused)) return; if (!fon.src) fonSec(); fon.play().catch(() => {}); }
+function fonSustur(a) { if (fonSus === a) return; fonSus = a; $("fon").hidden = a; if (a) { fon.pause(); } else if (fonBasladi) fonCal(); }
+function fonCal() { if (!fonIstek || fonSus || [...document.querySelectorAll("video")].some(f => !f.paused)) return; if (!fon.src) fon.src = "muzik/1_ceddin_deden.mp3"; fon.play().catch(() => {}); }
 fon.onplay = fon.onpause = fonYaz;
-$("fon-sec").innerHTML = MUZIKLER.map((m, i) => `<button data-i="${i}"><b>${m[1]}</b><span>${m[2]}</span></button>`).join("");
-$("m-muzik").querySelector("select").innerHTML = MUZIKLER.map((m, i) => `<option value="${i}">${m[1]}</option>`).join("");
-$("m-muzik").querySelector("select").onchange = e => { sal?.orta(MUZIKLER[+e.target.value][0]); };
-const fonIsaret = () => $("fon-sec").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === fonParca)); fonIsaret();
-$("fon-sec").onclick = e => { const b = e.target.closest("button"); if (!b) return; fonParca = +b.dataset.i; yaz("fon-parca", fonParca + 1); fonIstek = true; yaz("fon", 1); fonSec(); fonCal(); fonIsaret(); };
 $("fon-ac").onclick = () => { fonIstek = fon.paused; yaz("fon", fonIstek ? 1 : 0); fonIstek ? fonCal() : fon.pause(); };
-$("fon-menu").onclick = () => { const a = $("fon-liste").hidden; $("fon-liste").hidden = !a; $("fon-menu").setAttribute("aria-expanded", a); };
 addEventListener("click", e => { if (!e.target.closest("#fon")) fonCal(); }, { once: true });
 document.querySelectorAll("video").forEach(f => { f.addEventListener("play", () => fon.pause()); f.addEventListener("pause", () => setTimeout(fonCal, 300)); f.addEventListener("ended", fonCal); });
 document.addEventListener("visibilitychange", () => document.hidden ? fon.pause() : fonBasladi && fonCal()); fon.addEventListener("play", () => fonBasladi = true);
